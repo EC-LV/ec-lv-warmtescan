@@ -93,9 +93,9 @@ De vaste rapportteksten staan in `warmtescan/texts.py`: inleiding, uitleg, valku
 
 ## Nieuwe versie uitbrengen
 
-1. Verhoog `APP_VERSION` in `warmtescan/version.py` en commit.
-2. Maak een tag en push die: `git tag v0.2.7` en `git push origin v0.2.7`.
-3. `.github/workflows/release.yml` draait de tests, maakt `ec-lv-warmtescan-<versie>.zip` (zonder logo) en `SHA256SUMS.txt`, en zet ze als release op GitHub. Pas daarna de releasetekst aan: die ziet de coach in de updatemelding.
+1. Verhoog `APP_VERSION` in `warmtescan/version.py` en push naar `main`. `.github/workflows/tests.yml` draait dan de tests.
+2. Maak de zip `ec-lv-warmtescan-<versie>.zip` (zonder logo, met een map `ec-lv-warmtescan-<versie>` erin) en `SHA256SUMS.txt` (`sha256sum ec-lv-warmtescan-<versie>.zip > SHA256SUMS.txt`).
+3. Op GitHub: *Releases › Draft a new release*, tag `v<versie>` op `main`, titel `EC-LV Warmtescan <versie>`. Voeg precies die twee bestanden toe; de namen moeten zo blijven. De releasetekst ziet de coach in de updatemelding. Niet als *Pre-release* markeren.
 
 Het adres van de repository staat in `warmtescan/protocol.py` (`UPDATE_REPO`).
 
