@@ -216,11 +216,11 @@ Stap 5 'Snelkoppelingen maken'
 $Icon = Join-Path $BrandDir 'icon.ico'
 if (-not (Test-Path $Icon)) { $Icon = Join-Path $AppDir 'warmtescan\assets\app_icon.ico' }
 $ws = New-Object -ComObject WScript.Shell
-function New-Link([string]$path, [string]$target, [string]$arguments, [string]$descr) {
+function New-Link([string]$path, [string]$target, [string]$arguments, [string]$descr, [string]$workdir = $AppDir) {
     $l = $ws.CreateShortcut($path)
     $l.TargetPath = $target
     $l.Arguments = $arguments
-    $l.WorkingDirectory = $AppDir
+    $l.WorkingDirectory = $workdir
     $l.IconLocation = "$Icon,0"
     $l.Description = $descr
     $l.Save()
@@ -233,7 +233,7 @@ New-Link (Join-Path $Desktop "$AppName.lnk") $VenvPyw "`"$MainPy`"" 'Warmtescan-
 New-Link (Join-Path $StartDir "$AppName.lnk") $VenvPyw "`"$MainPy`"" 'Warmtescan-rapporten maken'
 $Uninst = Join-Path $Dest 'verwijderen.ps1'
 $PsExe  = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-New-Link (Join-Path $StartDir "$AppName verwijderen.lnk") $PsExe "-NoProfile -ExecutionPolicy Bypass -File `"$Uninst`"" "$AppName verwijderen"
+New-Link (Join-Path $StartDir "$AppName verwijderen.lnk") $PsExe "-NoProfile -ExecutionPolicy Bypass -File `"$Uninst`"" "$AppName verwijderen" $env:USERPROFILE
 # voor probleemoplossing: start met een zichtbaar venster waarin foutmeldingen verschijnen
 Set-Content -Path (Join-Path $Dest 'starten-met-foutmeldingen.bat') -Encoding ASCII -Value @(
     '@echo off', 'cd /d "%~dp0app"', '"%~dp0venv\Scripts\python.exe" main.py', 'pause')

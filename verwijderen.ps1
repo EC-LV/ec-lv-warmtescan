@@ -18,14 +18,19 @@ if ($running) {
     exit 1
 }
 
+# Niet vanuit de programmamap werken, anders houdt dit venster die map zelf vast.
 Set-Location $env:TEMP
+[Environment]::CurrentDirectory = $env:TEMP
 $links = @(
     (Join-Path ([Environment]::GetFolderPath('Desktop')) "$AppName.lnk"),
     (Join-Path ([Environment]::GetFolderPath('Programs')) $AppName)
 )
 foreach ($l in $links) { if (Test-Path $l) { Remove-Item $l -Recurse -Force } }
 Remove-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ECLV-Warmtescan' -Recurse -Force -ErrorAction SilentlyContinue
-if (Test-Path $Dest) { Remove-Item $Dest -Recurse -Force }
+for ($i = 0; $i -lt 5 -and (Test-Path $Dest); $i++) {
+    if ($i -gt 0) { Start-Sleep -Seconds 2 }
+    Remove-Item $Dest -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 if (Test-Path $Dest) {
     Write-Host "Niet alles kon worden verwijderd. Verwijder de map handmatig: $Dest" -ForegroundColor Red
