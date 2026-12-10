@@ -69,7 +69,7 @@ class SettingsDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Instellingen")
-        self.setMinimumWidth(560)
+        self.setMinimumWidth(720)
         self.scale_changed = False
         lay = QVBoxLayout(self)
         form = QFormLayout()
@@ -116,7 +116,7 @@ class SettingsDialog(QDialog):
         if protocol.SHOW_HUISCHECK:
             form.addRow("Sleutel Huischeck:", self.key)
 
-        self.cb_updates = QCheckBox("Bij het starten (hooguit eens per dag) kijken of er een nieuwe versie is")
+        self.cb_updates = QCheckBox("Bij het starten zoeken naar een nieuwe versie (hooguit eens per dag)")
         self.cb_updates.setChecked(auto_update_check())
         form.addRow("Updates:", self.cb_updates)
 
