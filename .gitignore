@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+tests/data/
+
+# Logo en icoon van EC-LV: alleen in de interne installatie-zip, nooit in deze repository
+warmtescan/assets/branding/
+
+# Echte projecten, foto's en demo's horen hier niet in
+*.wsproj
+projecten/
+demo/
+tools/maak_demo.py
+tools/demo_project.py
+*.jpg
+*.JPG
+*.pdf
+*.docx
+*.zip
+*.mp4
